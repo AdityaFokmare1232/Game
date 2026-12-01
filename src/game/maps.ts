@@ -1,0 +1,333 @@
+import type { MapDefinition, MapId } from './types';
+
+export const MAPS: Record<MapId, MapDefinition> = {
+  desert_base: {
+    id: 'desert_base',
+    name: 'Desert Base',
+    subtitle: 'Sandstone bunkers, watchtowers & oasis catwalks',
+    width: 2400,
+    height: 1100,
+    gravityScale: 1.0,
+    palette: {
+      skyTop: '#38BDF8',
+      skyBottom: '#FDE68A',
+      horizon: '#F59E0B',
+      groundFill: '#C2854B',
+      groundTop: '#EAB377',
+      groundStroke: '#5B3A1E',
+      platformFill: '#D99B58',
+      platformStroke: '#5B3A1E',
+      accent: '#F59E0B',
+      hidingFill: 'rgba(180, 130, 70, 0.78)',
+      hidingStroke: '#784F2A',
+    },
+    solids: [
+      // Outer boundary floor, ceiling, walls
+      { x: 0, y: 980, w: 2400, h: 120, kind: 'ground' },
+      { x: 0, y: 0, w: 2400, h: 48, kind: 'wall' },
+      { x: 0, y: 0, w: 48, h: 1100, kind: 'wall' },
+      { x: 2352, y: 0, w: 48, h: 1100, kind: 'wall' },
+      // Left sandstone bunker
+      { x: 240, y: 840, w: 240, h: 140, kind: 'bunker' },
+      { x: 180, y: 920, w: 60, h: 60, kind: 'sandbag' },
+      // Right sandstone bunker
+      { x: 1920, y: 840, w: 240, h: 140, kind: 'bunker' },
+      { x: 2160, y: 920, w: 60, h: 60, kind: 'sandbag' },
+      // Center raised fortress block
+      { x: 1040, y: 790, w: 320, h: 60, kind: 'bunker' },
+      { x: 1150, y: 850, w: 100, h: 130, kind: 'wall' },
+      // Cover crates & sandbags
+      { x: 640, y: 900, w: 74, h: 80, kind: 'crate' },
+      { x: 714, y: 932, w: 60, h: 48, kind: 'sandbag' },
+      { x: 1686, y: 900, w: 74, h: 80, kind: 'crate' },
+      { x: 1626, y: 932, w: 60, h: 48, kind: 'sandbag' },
+      // Upper mid cover blocks
+      { x: 860, y: 540, w: 64, h: 52, kind: 'crate' },
+      { x: 1476, y: 540, w: 64, h: 52, kind: 'crate' },
+    ],
+    platforms: [
+      { x: 180, y: 690, w: 260, h: 20, kind: 'wood' },
+      { x: 560, y: 740, w: 260, h: 20, kind: 'bridge' },
+      { x: 810, y: 592, w: 240, h: 20, kind: 'wood' },
+      { x: 1350, y: 592, w: 240, h: 20, kind: 'wood' },
+      { x: 1580, y: 740, w: 260, h: 20, kind: 'bridge' },
+      { x: 1960, y: 690, w: 260, h: 20, kind: 'wood' },
+      // High sniper perch
+      { x: 1070, y: 420, w: 260, h: 20, kind: 'steel' },
+      // Side watchtowers
+      { x: 340, y: 490, w: 200, h: 20, kind: 'wood' },
+      { x: 1860, y: 490, w: 200, h: 20, kind: 'wood' },
+    ],
+    hidingZones: [
+      { x: 495, y: 880, w: 120, h: 100, kind: 'tarp' },
+      { x: 1785, y: 880, w: 120, h: 100, kind: 'tarp' },
+      { x: 1130, y: 690, w: 140, h: 100, kind: 'tarp' },
+    ],
+    spawnPoints: [
+      { x: 140, y: 880, team: 0 },
+      { x: 330, y: 760, team: 0 },
+      { x: 420, y: 410, team: 0 },
+      { x: 700, y: 660, team: 'any' },
+      { x: 1200, y: 340, team: 'any' },
+      { x: 1700, y: 660, team: 'any' },
+      { x: 1980, y: 410, team: 1 },
+      { x: 2040, y: 760, team: 1 },
+      { x: 2240, y: 880, team: 1 },
+    ],
+    pickupSpots: [
+      { x: 360, y: 640, kind: 'health' },
+      { x: 2040, y: 640, kind: 'health' },
+      { x: 1200, y: 740, kind: 'weapon', weaponId: 'rocket_launcher' },
+      { x: 1200, y: 370, kind: 'weapon', weaponId: 'sniper_rifle' },
+      { x: 680, y: 690, kind: 'ammo' },
+      { x: 1720, y: 690, kind: 'ammo' },
+      { x: 930, y: 540, kind: 'fuel' },
+      { x: 1470, y: 540, kind: 'fuel' },
+    ],
+  },
+
+  military_camp: {
+    id: 'military_camp',
+    name: 'Military Camp',
+    subtitle: 'Barracks, cargo yards, radar nest & camo tents',
+    width: 2400,
+    height: 1100,
+    gravityScale: 1.0,
+    palette: {
+      skyTop: '#475569',
+      skyBottom: '#CBD5E1',
+      horizon: '#64748B',
+      groundFill: '#4B5544',
+      groundTop: '#6B7A5E',
+      groundStroke: '#1E241B',
+      platformFill: '#525E6B',
+      platformStroke: '#1E293B',
+      accent: '#22C55E',
+      hidingFill: 'rgba(63, 98, 52, 0.85)',
+      hidingStroke: '#1E3317',
+    },
+    solids: [
+      { x: 0, y: 980, w: 2400, h: 120, kind: 'ground' },
+      { x: 0, y: 0, w: 2400, h: 48, kind: 'wall' },
+      { x: 0, y: 0, w: 48, h: 1100, kind: 'wall' },
+      { x: 2352, y: 0, w: 48, h: 1100, kind: 'wall' },
+      // Barracks blocks
+      { x: 160, y: 810, w: 300, h: 170, kind: 'bunker' },
+      { x: 1940, y: 810, w: 300, h: 170, kind: 'bunker' },
+      // Cargo containers mid-yard
+      { x: 680, y: 860, w: 180, h: 120, kind: 'crate' },
+      { x: 1540, y: 860, w: 180, h: 120, kind: 'crate' },
+      // Central concrete pillbox
+      { x: 1090, y: 860, w: 220, h: 120, kind: 'wall' },
+      // Sandbag lines
+      { x: 540, y: 924, w: 72, h: 56, kind: 'sandbag' },
+      { x: 1788, y: 924, w: 72, h: 56, kind: 'sandbag' },
+      // Upper crate cover
+      { x: 1164, y: 540, w: 72, h: 64, kind: 'crate' },
+    ],
+    platforms: [
+      { x: 200, y: 630, w: 220, h: 20, kind: 'steel' },
+      { x: 520, y: 720, w: 240, h: 20, kind: 'steel' },
+      { x: 860, y: 604, w: 680, h: 22, kind: 'steel' },
+      { x: 1640, y: 720, w: 240, h: 20, kind: 'steel' },
+      { x: 1980, y: 630, w: 220, h: 20, kind: 'steel' },
+      // Radar sniper catwalks
+      { x: 540, y: 440, w: 260, h: 20, kind: 'bridge' },
+      { x: 1600, y: 440, w: 260, h: 20, kind: 'bridge' },
+      { x: 1060, y: 360, w: 280, h: 20, kind: 'steel' },
+    ],
+    hidingZones: [
+      { x: 920, y: 870, w: 140, h: 110, kind: 'tent' },
+      { x: 1340, y: 870, w: 140, h: 110, kind: 'tent' },
+      { x: 240, y: 520, w: 130, h: 110, kind: 'tent' },
+      { x: 2030, y: 520, w: 130, h: 110, kind: 'tent' },
+    ],
+    spawnPoints: [
+      { x: 100, y: 880, team: 0 },
+      { x: 300, y: 730, team: 0 },
+      { x: 640, y: 360, team: 0 },
+      { x: 770, y: 780, team: 'any' },
+      { x: 1200, y: 490, team: 'any' },
+      { x: 1630, y: 780, team: 'any' },
+      { x: 1730, y: 360, team: 1 },
+      { x: 2090, y: 730, team: 1 },
+      { x: 2290, y: 880, team: 1 },
+    ],
+    pickupSpots: [
+      { x: 770, y: 810, kind: 'health' },
+      { x: 1630, y: 810, kind: 'health' },
+      { x: 1200, y: 810, kind: 'weapon', weaponId: 'machine_gun' },
+      { x: 1200, y: 310, kind: 'weapon', weaponId: 'sniper_rifle' },
+      { x: 640, y: 670, kind: 'ammo' },
+      { x: 1760, y: 670, kind: 'ammo' },
+      { x: 310, y: 580, kind: 'fuel' },
+      { x: 2090, y: 580, kind: 'fuel' },
+    ],
+  },
+
+  jungle_battlefield: {
+    id: 'jungle_battlefield',
+    name: 'Jungle Battlefield',
+    subtitle: 'Ancient temple ruins, rope bridges & stealth foliage',
+    width: 2400,
+    height: 1100,
+    gravityScale: 1.0,
+    palette: {
+      skyTop: '#0D9488',
+      skyBottom: '#BEF264',
+      horizon: '#34D399',
+      groundFill: '#4D3B27',
+      groundTop: '#3F8F46',
+      groundStroke: '#1A2E1A',
+      platformFill: '#6B7280',
+      platformStroke: '#1F2937',
+      accent: '#10B981',
+      hidingFill: 'rgba(22, 128, 57, 0.85)',
+      hidingStroke: '#0D4A21',
+    },
+    solids: [
+      { x: 0, y: 980, w: 2400, h: 120, kind: 'ground' },
+      { x: 0, y: 0, w: 2400, h: 48, kind: 'wall' },
+      { x: 0, y: 0, w: 48, h: 1100, kind: 'wall' },
+      { x: 2352, y: 0, w: 48, h: 1100, kind: 'wall' },
+      // Ancient stepped temple pyramid center
+      { x: 960, y: 880, w: 480, h: 100, kind: 'rock' },
+      { x: 1040, y: 780, w: 320, h: 100, kind: 'rock' },
+      { x: 1120, y: 690, w: 160, h: 90, kind: 'rock' },
+      // Ruined pillars left & right
+      { x: 320, y: 830, w: 80, h: 150, kind: 'rock' },
+      { x: 2000, y: 830, w: 80, h: 150, kind: 'rock' },
+      // Supply crates
+      { x: 630, y: 910, w: 70, h: 70, kind: 'crate' },
+      { x: 1700, y: 910, w: 70, h: 70, kind: 'crate' },
+    ],
+    platforms: [
+      { x: 140, y: 720, w: 260, h: 20, kind: 'stone' },
+      { x: 460, y: 610, w: 280, h: 18, kind: 'bridge' },
+      { x: 760, y: 500, w: 240, h: 20, kind: 'stone' },
+      { x: 1400, y: 500, w: 240, h: 20, kind: 'stone' },
+      { x: 1660, y: 610, w: 280, h: 18, kind: 'bridge' },
+      { x: 2000, y: 720, w: 260, h: 20, kind: 'stone' },
+      // Canopy platforms
+      { x: 1020, y: 400, w: 360, h: 20, kind: 'bridge' },
+      { x: 220, y: 460, w: 200, h: 18, kind: 'bridge' },
+      { x: 1980, y: 460, w: 200, h: 18, kind: 'bridge' },
+    ],
+    hidingZones: [
+      { x: 440, y: 870, w: 160, h: 110, kind: 'bush' },
+      { x: 760, y: 870, w: 160, h: 110, kind: 'bush' },
+      { x: 1480, y: 870, w: 160, h: 110, kind: 'bush' },
+      { x: 1800, y: 870, w: 160, h: 110, kind: 'bush' },
+      { x: 530, y: 510, w: 130, h: 100, kind: 'bush' },
+      { x: 1740, y: 510, w: 130, h: 100, kind: 'bush' },
+    ],
+    spawnPoints: [
+      { x: 120, y: 880, team: 0 },
+      { x: 270, y: 640, team: 0 },
+      { x: 320, y: 380, team: 0 },
+      { x: 600, y: 530, team: 'any' },
+      { x: 1200, y: 610, team: 'any' },
+      { x: 1800, y: 530, team: 'any' },
+      { x: 2080, y: 380, team: 1 },
+      { x: 2130, y: 640, team: 1 },
+      { x: 2280, y: 880, team: 1 },
+    ],
+    pickupSpots: [
+      { x: 1200, y: 640, kind: 'weapon', weaponId: 'shotgun' },
+      { x: 1200, y: 350, kind: 'weapon', weaponId: 'rocket_launcher' },
+      { x: 270, y: 670, kind: 'health' },
+      { x: 2130, y: 670, kind: 'health' },
+      { x: 880, y: 450, kind: 'ammo' },
+      { x: 1520, y: 450, kind: 'ammo' },
+      { x: 665, y: 860, kind: 'fuel' },
+      { x: 1735, y: 860, kind: 'fuel' },
+    ],
+  },
+
+  space_station: {
+    id: 'space_station',
+    name: 'Space Station',
+    subtitle: 'Low-gravity deck, plasma core & stealth airlock vents',
+    width: 2400,
+    height: 1100,
+    gravityScale: 0.72,
+    palette: {
+      skyTop: '#070B19',
+      skyBottom: '#1E293B',
+      horizon: '#38BDF8',
+      groundFill: '#293548',
+      groundTop: '#475569',
+      groundStroke: '#0B1120',
+      platformFill: '#334155',
+      platformStroke: '#0EA5E9',
+      accent: '#38BDF8',
+      hidingFill: 'rgba(14, 165, 233, 0.24)',
+      hidingStroke: '#38BDF8',
+    },
+    solids: [
+      { x: 0, y: 980, w: 2400, h: 120, kind: 'metal' },
+      { x: 0, y: 0, w: 2400, h: 48, kind: 'metal' },
+      { x: 0, y: 0, w: 48, h: 1100, kind: 'metal' },
+      { x: 2352, y: 0, w: 48, h: 1100, kind: 'metal' },
+      // Airlock bulkheads
+      { x: 260, y: 840, w: 220, h: 140, kind: 'metal' },
+      { x: 1920, y: 840, w: 220, h: 140, kind: 'metal' },
+      // Central reactor pedestal
+      { x: 1080, y: 840, w: 240, h: 140, kind: 'metal' },
+      // Floating hull barriers
+      { x: 740, y: 660, w: 60, h: 140, kind: 'metal' },
+      { x: 1600, y: 660, w: 60, h: 140, kind: 'metal' },
+      // Cargo pods
+      { x: 600, y: 900, w: 84, h: 80, kind: 'crate' },
+      { x: 1716, y: 900, w: 84, h: 80, kind: 'crate' },
+    ],
+    platforms: [
+      { x: 160, y: 680, w: 260, h: 20, kind: 'steel' },
+      { x: 520, y: 780, w: 240, h: 20, kind: 'steel' },
+      { x: 840, y: 610, w: 720, h: 20, kind: 'steel' },
+      { x: 1640, y: 780, w: 240, h: 20, kind: 'steel' },
+      { x: 1980, y: 680, w: 260, h: 20, kind: 'steel' },
+      // Zero-g upper catwalks
+      { x: 380, y: 450, w: 280, h: 20, kind: 'steel' },
+      { x: 1040, y: 380, w: 320, h: 20, kind: 'steel' },
+      { x: 1740, y: 450, w: 280, h: 20, kind: 'steel' },
+    ],
+    hidingZones: [
+      { x: 880, y: 870, w: 150, h: 110, kind: 'vent' },
+      { x: 1370, y: 870, w: 150, h: 110, kind: 'vent' },
+      { x: 1130, y: 500, w: 140, h: 110, kind: 'vent' },
+    ],
+    spawnPoints: [
+      { x: 140, y: 880, team: 0 },
+      { x: 370, y: 760, team: 0 },
+      { x: 520, y: 370, team: 0 },
+      { x: 640, y: 700, team: 'any' },
+      { x: 1200, y: 300, team: 'any' },
+      { x: 1760, y: 700, team: 'any' },
+      { x: 1880, y: 370, team: 1 },
+      { x: 2030, y: 760, team: 1 },
+      { x: 2260, y: 880, team: 1 },
+    ],
+    pickupSpots: [
+      { x: 1200, y: 790, kind: 'weapon', weaponId: 'sniper_rifle' },
+      { x: 1200, y: 330, kind: 'weapon', weaponId: 'rocket_launcher' },
+      { x: 290, y: 630, kind: 'health' },
+      { x: 2110, y: 630, kind: 'health' },
+      { x: 640, y: 730, kind: 'fuel' },
+      { x: 1760, y: 730, kind: 'fuel' },
+      { x: 520, y: 400, kind: 'ammo' },
+      { x: 1880, y: 400, kind: 'ammo' },
+    ],
+  },
+};
+
+export const ALL_MAPS: MapDefinition[] = [
+  MAPS.desert_base,
+  MAPS.military_camp,
+  MAPS.jungle_battlefield,
+  MAPS.space_station,
+];
+
+export function getMap(id: MapId): MapDefinition {
+  return MAPS[id] ?? MAPS.desert_base;
+}

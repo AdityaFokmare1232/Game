@@ -1,0 +1,6 @@
+{
+  "name": "Mini Battle Arena",
+  "description": "2D cartoon-style side-scrolling multiplayer arena shooter with jetpacks, customizable soldiers, 7 weapons, 4 battle maps, AI bots, local split-screen, and real-time online rooms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
